@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "errors": [],
+  "primary_effect_pp": 0.10019417914154732,
+  "primary_ci_pp": [
+    -1.5346132081329449,
+    1.8075329794079789
+  ],
+  "secondary_margin_effect": -0.00041002981484609437,
+  "secondary_margin_ci": [
+    -0.001064525064826583,
+    0.00043127942203530787
+  ],
+  "n_sources_main": 148,
+  "n_sources_full": 160,
+  "sign_consistent_distorted": false
+}
