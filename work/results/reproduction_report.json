@@ -1,0 +1,44 @@
+{
+  "data_root": "C:\\Users\\Danila\\Desktop\\Тест горд\\comp_vision\\work\\data\\oxford-iiit-pet",
+  "mode": "compact",
+  "steps_done": [
+    "m9",
+    "check"
+  ],
+  "compare": [
+    {
+      "metric": "manifest_sha256",
+      "reproduced": "57295f285a53f3b5990b2dd87f7d038af24a3cac6cdc2278283974361c682dfd",
+      "reference": "57295f285a53f3b5990b2dd87f7d038af24a3cac6cdc2278283974361c682dfd",
+      "tolerance": "exact",
+      "ok": true,
+      "diff": ""
+    },
+    {
+      "metric": "manifest_n",
+      "reproduced": 240,
+      "reference": 240,
+      "tolerance": 0,
+      "ok": true,
+      "diff": 0.0
+    },
+    {
+      "metric": "m9_effect_pp",
+      "reproduced": -1.855263157894737,
+      "reference": -1.855263157894737,
+      "tolerance": 12.0,
+      "ok": true,
+      "diff": 0.0
+    },
+    {
+      "metric": "m9_effect_full_pp",
+      "reproduced": -1.5000000000000002,
+      "reference": -1.5,
+      "tolerance": 12.0,
+      "ok": true,
+      "diff": 2.220446049250313e-16
+    }
+  ],
+  "all_ok": true,
+  "note": "детерминированные метрики ждём точно, обучаемые — в допуске; побитовой идентичности на другой машине не обещаем"
+}

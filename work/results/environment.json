@@ -1,0 +1,45 @@
+{
+  "python": "3.14.3",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "pillow": "12.3.0",
+    "scikit-learn": "1.9.1",
+    "scikit-image": "0.26.0",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "transformers": "5.26.0",
+    "opencv-python-headless": "5.1.0.95",
+    "opencv-python": null
+  },
+  "device": "cpu",
+  "cuda_available": false,
+  "mps_available": false,
+  "import_checks": {
+    "numpy": {
+      "ok": true
+    },
+    "PIL.Image": {
+      "ok": true
+    },
+    "sklearn": {
+      "ok": true
+    },
+    "torch": {
+      "ok": true
+    },
+    "torchvision": {
+      "ok": true
+    },
+    "cv2": {
+      "ok": true
+    },
+    "transformers": {
+      "ok": true
+    },
+    "skimage": {
+      "ok": true
+    }
+  },
+  "import_check_passed": true
+}

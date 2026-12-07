@@ -1,0 +1,52 @@
+{
+  "image_id": "Abyssinian_107",
+  "classify": {
+    "label": "Abyssinian",
+    "class_id": 0,
+    "confidence": 0.33281710743904114,
+    "method": "CLIP zero-shot (openai/clip-vit-base-patch32), prompt 'a photo of a {breed}'",
+    "limitations": "zero-shot по четырём описаниям; распределение sims — не калиброванная вероятность; предобученные веса могли видеть похожие изображения Pet"
+  },
+  "retrieve": {
+    "results": [
+      {
+        "image_id": "Abyssinian_100",
+        "label": "Abyssinian",
+        "score": 0.8805318474769592
+      },
+      {
+        "image_id": "Bengal_12",
+        "label": "Bengal",
+        "score": 0.8553783893585205
+      },
+      {
+        "image_id": "Abyssinian_108",
+        "label": "Abyssinian",
+        "score": 0.8529783487319946
+      },
+      {
+        "image_id": "Abyssinian_143",
+        "label": "Abyssinian",
+        "score": 0.8482668995857239
+      },
+      {
+        "image_id": "Abyssinian_129",
+        "label": "Abyssinian",
+        "score": 0.8456874489784241
+      }
+    ],
+    "method": "CLIP cosine retrieval (gallery=train, k=5)",
+    "limitations": "поиск по визуальному сходству CLIP; gallery = train-сплит; self по image_id исключён; метрика — precision@k, не гарантирует ту же особь"
+  },
+  "localize": {
+    "box": [
+      94,
+      33,
+      464,
+      401
+    ],
+    "method": "LR-ASPP MobileNetV3 (COCO_WITH_VOC_LABELS_V1), cat+dog->animal",
+    "limitations": "бинарная локализация животного (вид), не четырёх пород; модель не U-Net; пустая маска => нет детекции",
+    "foreground_pixels": 77038
+  }
+}

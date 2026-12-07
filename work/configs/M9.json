@@ -1,0 +1,84 @@
+{
+  "stage": "M9",
+  "protocol": "confirmatory-v2",
+  "preregistration_id": "M9-v2-standard-7seed",
+  "question": "Улучшает ли обучение CNN со случайным сдвигом полезную устойчивость к сдвигу (вариант A) при ограниченном бюджете — без существенной потери clean-точности?",
+  "conditions": {
+    "A": "обучение CNN без сдвига",
+    "B": "обучение CNN со случайным сдвигом ±5% (серое заполнение, отдельный генератор)"
+  },
+  "perturbation_family": "shift",
+  "levels": [
+    1,
+    2
+  ],
+  "data_mode": "standard",
+  "manifest_sha256": "3ccd8596591a5246a28a0929a1892ee012f596a3f0dcb0638f6f7020fb0f0ad7",
+  "manifest_sizes": {
+    "train": 240,
+    "validation": 80,
+    "test": 160
+  },
+  "hypothesis": {
+    "min_distorted_gain_pp": 5,
+    "max_clean_loss_pp": 3
+  },
+  "primary_metric": "парная корректность B-A: уровни усредняются внутри фото, затем seeds; macro по четырём классам на общем eligible source-наборе",
+  "secondary_metric": "парная разность вероятности истинного класса (softmax, непрерывная) на том же наборе и с тем же macro; описательная, на решение не влияет",
+  "classes": [
+    "Abyssinian",
+    "Bengal",
+    "beagle",
+    "pug"
+  ],
+  "seeds": [
+    17,
+    29,
+    43,
+    53,
+    61,
+    71,
+    83
+  ],
+  "budget": {
+    "model": "компактный CNN из M1",
+    "epochs": 40,
+    "batch": 32,
+    "optimizer": "Adam lr=1e-3",
+    "runs": 14
+  },
+  "randomness": {
+    "init_and_order": "от seed, одинаковые для пары",
+    "augmentation": "отдельный генератор, не сдвигает порядок данных"
+  },
+  "uncertainty": {
+    "method": "paired stratified bootstrap",
+    "repeats": 2000,
+    "unit": "один source_id после усреднения уровней и seeds",
+    "ci": 0.95
+  },
+  "controls": [
+    "коллапс эмбеддингов",
+    "утечка source_id",
+    "проверка метрики на малом примере",
+    "равенство числа обновлений A/B"
+  ],
+  "stop_rule": "CNN — до 20 минут CPU на запуск; при превышении сокращаем шаги одинаково в двух условиях",
+  "decision_rule": {
+    "support": "distorted gain >= 5 п.п. и clean loss <= 3 п.п., CI основной метрики не пересекает 0",
+    "against": "gain < 5 п.п. или clean loss > 3 п.п. при непересекающемся с нулём интервале",
+    "insufficient": "интервалы пересекают 0 или в классе <2 независимых фото"
+  },
+  "freeze": {
+    "policy": "предрегистрация v2 коммитится и получает аннотированный тег, пуш на GitHub ставит независимый серверный штамп времени ДО запуска M9",
+    "tag": "m9-prereg-freeze",
+    "verify": "git verify-tag m9-prereg-freeze && sha256 M9_FREEZE.sha256"
+  },
+  "manifest_path": "work/manifests/manifest_standard.csv",
+  "results_dir": "work/results_confirmatory",
+  "result_path": "work/results_confirmatory/M9/final_report.json",
+  "exploratory": [
+    "побочные семейства воздействий",
+    "CLIP как референс"
+  ]
+}

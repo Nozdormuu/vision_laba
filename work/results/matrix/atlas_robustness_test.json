@@ -1,0 +1,67 @@
+{
+  "pixels64-logreg": {
+    "clean": 0.35,
+    "shift_L1": 0.3427631578947369,
+    "shift_L2": 0.3372076023391813,
+    "rotate_L1": 0.36250000000000004,
+    "rotate_L2": 0.37105263157894736,
+    "brightness_L1": 0.35,
+    "brightness_L2": 0.3125,
+    "blur_L1": 0.35,
+    "blur_L2": 0.3375,
+    "noise_L1": 0.35,
+    "noise_L2": 0.35
+  },
+  "hog-lite": {
+    "clean": 0.35,
+    "shift_L1": 0.38289473684210523,
+    "shift_L2": 0.39612573099415205,
+    "rotate_L1": 0.425,
+    "rotate_L2": 0.2914473684210526,
+    "brightness_L1": 0.35,
+    "brightness_L2": 0.36250000000000004,
+    "blur_L1": 0.4,
+    "blur_L2": 0.35,
+    "noise_L1": 0.36250000000000004,
+    "noise_L2": 0.38749999999999996
+  },
+  "cnn-supervised-head": {
+    "clean": 0.1875,
+    "shift_L1": 0.175,
+    "shift_L2": 0.18092105263157893,
+    "rotate_L1": 0.175,
+    "rotate_L2": 0.18092105263157893,
+    "brightness_L1": 0.22499999999999998,
+    "brightness_L2": 0.19999999999999998,
+    "blur_L1": 0.2,
+    "blur_L2": 0.2,
+    "noise_L1": 0.175,
+    "noise_L2": 0.175
+  },
+  "cnn-contrastive-probe": {
+    "clean": 0.25,
+    "shift_L1": 0.25263157894736843,
+    "shift_L2": 0.23516081871345026,
+    "rotate_L1": 0.2375,
+    "rotate_L2": 0.23026315789473684,
+    "brightness_L1": 0.2375,
+    "brightness_L2": 0.2375,
+    "blur_L1": 0.23750000000000002,
+    "blur_L2": 0.275,
+    "noise_L1": 0.2375,
+    "noise_L2": 0.25
+  },
+  "clip-zero-shot": {
+    "clean": 1.0,
+    "shift_L1": 1.0,
+    "shift_L2": 1.0,
+    "rotate_L1": 1.0,
+    "rotate_L2": 1.0,
+    "brightness_L1": 1.0,
+    "brightness_L2": 1.0,
+    "blur_L1": 0.95,
+    "blur_L2": 0.9,
+    "noise_L1": 1.0,
+    "noise_L2": 1.0
+  }
+}

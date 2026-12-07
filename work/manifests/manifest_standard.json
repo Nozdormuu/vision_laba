@@ -1,0 +1,13 @@
+{
+  "mode": "standard",
+  "seed": 2026,
+  "classes": [
+    "Abyssinian",
+    "Bengal",
+    "beagle",
+    "pug"
+  ],
+  "excluded": [],
+  "manifest_sha256": "3ccd8596591a5246a28a0929a1892ee012f596a3f0dcb0638f6f7020fb0f0ad7",
+  "n": 480
+}

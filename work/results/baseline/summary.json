@@ -1,0 +1,43 @@
+{
+  "method": "pixels16-logreg",
+  "split": "validation",
+  "n_train": 120,
+  "n_eval": 40,
+  "balanced_accuracy": 0.35,
+  "constant_balanced_accuracy": 0.25,
+  "confusion_matrix": [
+    [
+      3,
+      4,
+      2,
+      1
+    ],
+    [
+      2,
+      3,
+      2,
+      3
+    ],
+    [
+      0,
+      5,
+      2,
+      3
+    ],
+    [
+      2,
+      2,
+      0,
+      6
+    ]
+  ],
+  "class_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "train_seconds": 0.15534879988990724,
+  "C": 1,
+  "manifest_sha256": "57295f285a53f3b5990b2dd87f7d038af24a3cac6cdc2278283974361c682dfd"
+}
