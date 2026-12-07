@@ -143,7 +143,7 @@ CLIP читается из локального кэша (`local_files_only`), �
 | constant / pixels16 | 0.25 / 0.35 | контроль и baseline |
 | HOG-lite | 0.475 | признак 1764 |
 | supervised CNN | 0.225 | 10 эпох, уровень константы (overfit-8 = 1.0) |
-| contrastive CNN | 0.35 (поиск 0.305) | медиана 7 seed, коллапса нет |
+| contrastive CNN | 0.35 (поиск 0.315) | медиана 7 seed, коллапса нет |
 | CLIP zero-shot | 0.95 val / 0.975 test | шаблон по validation; поиск 0.86 / 0.8475 |
 
 Локализация LR-ASPP: foreground IoU 0.910 val / 0.925 test, AP@0.5 0.945 val (baseline 0.27).

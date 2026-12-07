@@ -13,7 +13,7 @@
   "m2_pixels": 0.35,
   "m3_ratio_inliers": 0.9974868993039319,
   "m4_probe": 0.35,
-  "m4_search": 0.305,
+  "m4_search": 0.315,
   "clip_val": 0.95,
   "clip_test": 0.975,
   "clip_val_search": 0.86,
