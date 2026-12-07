@@ -3,8 +3,9 @@
 **Статус:** confirmatory. Предрегистрация `work/reports/M9_PREREGISTRATION_v2.md` и замороженный
 манифест опубликованы коммитом `749e0150848a00d8f90cbbcd0e15113193ec8abc` и тегом
 `m9-prereg-freeze` **до** запуска; серверная дата пуша GitHub — **2026-12-07T15:19:07Z**. Результаты
-настоящего прогона — коммит `215b1cf729ccb78a5e5d040ba58c591aa3dc8e44`. Файлы с момента заморозки
-не менялись (`work/src/freeze_manifest.py --verify` → OK, 7 файлов; пустой `git diff
+настоящего прогона — коммит `215b1cf729ccb78a5e5d040ba58c591aa3dc8e44`; пост-проверочный фикс
+сверки артефактов (не затрагивает числа и замороженные файлы) — коммит `5d88068`. Файлы с момента
+заморозки не менялись (`work/src/freeze_manifest.py --verify` → OK, 7 файлов; пустой `git diff
 m9-prereg-freeze 215b1cf -- work/reports/M9_PREREGISTRATION_v2.md work/configs/M9.json
 work/manifests/manifest_standard.csv`).
 

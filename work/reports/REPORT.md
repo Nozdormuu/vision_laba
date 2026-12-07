@@ -433,4 +433,5 @@ git diff m9-prereg-freeze 215b1cf -- work/reports/M9_PREREGISTRATION_v2.md \
 согласованность, а confirmatory-`M9 v2` (`work/results_confirmatory/`) — против конфига
 (seeds/epochs/manifest_sha256 и полный `check_m9`). Добавлен регрессионный тест
 `test_m9_config_matches_confirmatory_report`. Замороженные файлы (`M9_FREEZE.sha256`) эта правка
-не затрагивает; числа и артефакты не изменены.
+не затрагивает; числа и артефакты не изменены. Внесена коммитом `5d88068` (для проверки: чистый
+клон на этом коммите проходит `check_artifacts.py`, `check_confirmatory.py`, `freeze_manifest.py --verify`).
