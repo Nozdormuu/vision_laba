@@ -76,6 +76,9 @@ docker compose run --rm vision-lab
 - Данные, checkpoints и кэши не коммитить (см. `.gitignore`). CSV/JSON/небольшие рисунки в
   `work/results/` отслеживаются.
 - Test-сплит открывается только после предрегистрации M9; настройки выбираются по validation.
+  Финальный результат — confirmatory M9 v2: `work/reports/M9_PREREGISTRATION_v2.md` + `standard`-манифест
+  заморожены (коммит `749e015`, тег `m9-prereg-freeze`, `M9_FREEZE.sha256`) до test; артефакты —
+  `work/results_confirmatory/`, проверка — `work/src/check_confirmatory.py`, `freeze_manifest.py --verify`.
 - Учебные функции «своими руками» должны иметь тест на простом массиве, а не только сравнение с
   библиотекой.
 - Метрики и бюджет в `configs/`, отчётах и `results/` держать согласованными; при расхождении —

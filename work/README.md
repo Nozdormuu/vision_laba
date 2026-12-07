@@ -97,7 +97,7 @@ python work/src/pipeline.py m5     --data-root work/data/oxford-iiit-pet   # LR-
 python work/src/pipeline.py m6                                                   # attention
 python work/src/pipeline.py matrix --data-root work/data/oxford-iiit-pet   # 5 воздействий (CNN)
 python work/src/pipeline.py atlas  --data-root work/data/oxford-iiit-pet   # 5 представлений × 5 воздействий
-python work/src/pipeline.py m9     --data-root work/data/oxford-iiit-pet   # 3 seed, post-test exploratory
+python work/src/pipeline.py m9     --data-root work/data/oxford-iiit-pet   # compact-версия (exploratory, 5 seed)
 python work/src/pipeline.py gen2d  --gan-updates 500 --ddpm-updates 1000   # GAN/DDPM
 python work/src/make_figures.py    --data-root work/data/oxford-iiit-pet   # все панели/кривые
 python work/src/pipeline.py smoke  --data-root work/data/oxford-iiit-pet   # интерфейс → JSON
@@ -142,11 +142,12 @@ CLIP читается из локального кэша (`local_files_only`), �
 
 Локализация LR-ASPP: foreground IoU 0.910 val / 0.925 test, AP@0.5 0.945 val (baseline 0.27).
 Геометрия SIFT (validation-eval, ratio=0.6 выбран на train-стенде): inliers 0.56 → 0.997 → 1.0
-(nearest → ratio → ratio+RANSAC). M9 (post-test corrective/exploratory; seeds 17/29/43, по 40
-эпох, 6 запусков, общий eligible-набор 75 из 80): эффект сдвиг-аугментации −3.57 п.п., 95% CI
-[−6.88, −0.65]; на clean −4.05 п.п., CI [−7.73, −0.05]; на полном test (чувствительность)
-−2.92 п.п., CI [−6.04, +0.21]; знаки по seeds не согласованы. Текущие данные противоречат
-практической гипотезе, но вывод exploratory, не confirmatory. Полная матрица 5 представлений × 5
+(nearest → ratio → ratio+RANSAC). M9 v2 (confirmatory, `standard`, seeds 17/29/43/53/61/71/83, по
+40 эпох, 14 запусков, общий eligible-набор 148 из 160): эффект сдвиг-аугментации **+0.10 п.п.**,
+95% CI [−1.53, +1.81]; на clean −0.76 п.п., CI [−2.40, +0.87]; на полном test (чувствительность)
+−0.27 п.п., CI [−1.88, +1.25]; непрерывная метрика (вероятность истинного класса) ≈ 0. Знаки по
+seeds не согласованы. По заранее объявленному правилу — **«точности недостаточно»**: прирост
+≥ 5 п.п. не подтверждается, эффект неотличим от нуля. Полная матрица 5 представлений × 5
 воздействий — `work/results/matrix/atlas_robustness.json` и `atlas_representations.csv` (широкие
 таблицы, n=40); тепловая карта `atlas_matrix.png` — на общем CLIP-matched подмножестве (5 фото на
 класс, n=20, `matrix/atlas_clip_matched.json`) для всех методов; wide и matched значения не
@@ -165,7 +166,9 @@ python work/src/pipeline.py demo
 - Все учебные функции проверены на простых массивах (`work/tests/`), а не только сравнением с библиотекой.
 - Воздействия детерминированы: seed считается из `image_id`, вида и уровня, повтор даёт те же варианты.
 - `source_id == image_id`; один `source_id` — одно независимое фото; при сериях близких кадров нужен cluster bootstrap.
-- Test не трогается до фиксации протокола M9; фактический анализ M9 выполнен как post-test corrective/exploratory и помечен так в `M9/final_report.json` и отчёте.
+- Test не трогается до фиксации протокола M9. Финальный анализ — confirmatory M9 v2: предрегистрация
+  и `standard`-манифест заморожены коммитом `749e015` + тегом `m9-prereg-freeze` до открытия test;
+  результат и вердикт — в `work/results_confirmatory/M9/final_report.json`, `M9_v2_RESULTS.md` и отчёте.
 
 ## Ограничения среды
 
