@@ -351,9 +351,18 @@ def check_all(root=ROOT):
 
     m9 = _read_json(results / "M9" / "final_report.json")
     m9_config = _read_json(root / "work" / "configs" / "M9.json")
-    if list(m9["seeds"]) != list(m9_config["seeds"]) or m9["epochs"] != m9_config["budget"]["epochs"]:
-        errors.append("M9: seeds/epochs в config и report различаются")
     errors.extend(check_m9(m9, _read_csv(results / "M9" / "predictions.csv")))
+
+    confirmatory = root / "work" / "results_confirmatory" / "M9" / "final_report.json"
+    if confirmatory.is_file():
+        m9_v2 = _read_json(confirmatory)
+        if list(m9_v2["seeds"]) != list(m9_config["seeds"]):
+            errors.append("M9 v2: seeds в config и confirmatory report различаются")
+        if m9_v2["epochs"] != m9_config["budget"]["epochs"]:
+            errors.append("M9 v2: epochs в config и confirmatory report различаются")
+        if m9_v2.get("manifest_sha256") != m9_config.get("manifest_sha256"):
+            errors.append("M9 v2: manifest_sha256 в config и confirmatory report различаются")
+        errors.extend(check_m9(m9_v2, _read_csv(confirmatory.parent / "predictions.csv")))
 
     atlas_rows = _read_csv(results / "matrix" / "atlas_representations.csv") + \
         _read_csv(results / "matrix" / "atlas_representations_test.csv")

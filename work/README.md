@@ -104,6 +104,12 @@ python work/src/pipeline.py smoke  --data-root work/data/oxford-iiit-pet   # и�
 python work/src/check_artifacts.py                                             # финальная сверка
 ```
 
+`check_artifacts.py` проверяет согласованность артефактов `work/results/` (этапы M0–M8 и
+exploratory-`m9`) и, если каталог существует, дополнительно сверяет confirmatory-версию
+`work/results_confirmatory/M9/` с `work/configs/M9.json` (seeds/epochs/manifest_sha256) и
+пересчитывает её `check_m9`. Это разделяет две версии M9 (v1 exploratory — 5 seeds, compact;
+v2 confirmatory — 7 seeds, standard) и не даёт им ошибочно сравниваться друг с другом.
+
 ### Подтверждающий M9 v2 (confirmatory, standard, 7 seeds)
 
 Устаревший `m9` выше — exploratory-запись. Авторитетная проверка заморожена в

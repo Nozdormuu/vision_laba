@@ -425,3 +425,12 @@ git diff m9-prereg-freeze 215b1cf -- work/reports/M9_PREREGISTRATION_v2.md \
 Последняя проверка должна дать пустой diff — это доказывает, что предрегистрация, конфиг и
 манифест между заморозкой и публикацией результата не редактировались. Внутренний хеш
 `M9_FREEZE.sha256` дополнительно фиксирует каждый из семи файлов.
+
+**Правка после проверки клона (вне заморозки).** При независимой проверке чистого клона
+обнаружилось, что `work/src/check_artifacts.py` сравнивал exploratory-отчёт `work/results/M9`
+(5 seeds, `compact`) с конфигом `work/configs/M9.json` (7 seeds, `standard`), из-за чего шаг
+`check` в `reproduce.py` падал. Сверка исправлена: `results/M9` проверяется только на внутреннюю
+согласованность, а confirmatory-`M9 v2` (`work/results_confirmatory/`) — против конфига
+(seeds/epochs/manifest_sha256 и полный `check_m9`). Добавлен регрессионный тест
+`test_m9_config_matches_confirmatory_report`. Замороженные файлы (`M9_FREEZE.sha256`) эта правка
+не затрагивает; числа и артефакты не изменены.

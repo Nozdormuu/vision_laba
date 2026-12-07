@@ -153,6 +153,15 @@ class ArtifactTests(unittest.TestCase):
         broken[0]["checkpoint_bytes"] = 0
         self.assertTrue(any("checkpoint" in error for error in check_atlas_rows(broken)))
 
+    def test_m9_config_matches_confirmatory_report(self):
+        root = Path(__file__).resolve().parents[2]
+        config = json.loads((root / "work" / "configs" / "M9.json").read_text(encoding="utf-8"))
+        report_path = root / "work" / "results_confirmatory" / "M9" / "final_report.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertEqual(list(report["seeds"]), list(config["seeds"]))
+        self.assertEqual(report["epochs"], config["budget"]["epochs"])
+        self.assertEqual(report.get("manifest_sha256"), config.get("manifest_sha256"))
+
     def test_interface_smoke_serializes_all_public_methods(self):
         from pipeline import stage_interface_smoke
         row = {"split": "validation", "image_id": "cat_1", "image_path": "images/cat_1.jpg"}
