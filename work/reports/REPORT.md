@@ -399,3 +399,29 @@ work/data/oxford-iiit-pet`. Сверка артефактов без обуче�
 `work/results/interface_smoke.json` (первый validation-запрос `Abyssinian_107`: классификация,
 top-5 поиск, рамка). Его создаёт `python work/src/pipeline.py smoke --data-root
 work/data/oxford-iiit-pet`, а полный `reproduce.py` выполняет этот шаг перед финальной сверкой.
+
+## Провенанс: репозиторий, коммиты и заморозка
+
+Публичный репозиторий: `https://github.com/Nozdormuu/vision_laba` (ветка `master`).
+
+| Коммит (полный SHA) | Что содержит | Когда относительно test |
+|---|---|---|
+| `749e0150848a00d8f90cbbcd0e15113193ec8abc` | **Заморозка:** `M9_PREREGISTRATION_v2.md`, `manifest_standard.csv` (sha `3ccd8596…`), `M9.json`, `M9_FREEZE.sha256`, `stage_m9` с непрерывной метрикой. Аннотированный тег **`m9-prereg-freeze`** (объект тега `37d240d3…`). | **До** открытия test |
+| `215b1cf729ccb78a5e5d040ba58c591aa3dc8e44` | **Результаты M9 v2:** `work/results_confirmatory/M9/final_report.json`, `predictions.csv`, `confirmatory_check.json`, `M9_v2_RESULTS.md`, `figures/m9v2_effects.png`. | После заморозки |
+| `577aa3a3fc7a00a5ddad561553ab54b9b807dabc` | **Документация:** синхронизация отчёта, чек-листа, README и AGENTS.md с confirmatory-версией. | После результатов |
+
+**Независимое подтверждение порядка.** Коммит заморозки и тег `m9-prereg-freeze` запушены на
+GitHub **раньше** коммита с результатами; серверная дата пуша заморозки —
+`2026-12-07T15:19:07Z` (проверяется через GitHub API: `.../commits/749e015...`,
+поле `committer.date`). Проверить целостность замороженных файлов:
+
+```bash
+git checkout m9-prereg-freeze          # состояние до test
+python work/src/freeze_manifest.py --verify   # OK: 7 файлов совпадают с M9_FREEZE.sha256
+git diff m9-prereg-freeze 215b1cf -- work/reports/M9_PREREGISTRATION_v2.md \
+    work/configs/M9.json work/manifests/manifest_standard.csv   # пусто: протокол не менялся
+```
+
+Последняя проверка должна дать пустой diff — это доказывает, что предрегистрация, конфиг и
+манифест между заморозкой и публикацией результата не редактировались. Внутренний хеш
+`M9_FREEZE.sha256` дополнительно фиксирует каждый из семи файлов.
