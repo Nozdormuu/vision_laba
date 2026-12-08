@@ -435,3 +435,13 @@ git diff m9-prereg-freeze 215b1cf -- work/reports/M9_PREREGISTRATION_v2.md \
 `test_m9_config_matches_confirmatory_report`. Замороженные файлы (`M9_FREEZE.sha256`) эта правка
 не затрагивает; числа и артефакты не изменены. Внесена коммитом `5d88068` (для проверки: чистый
 клон на этом коммите проходит `check_artifacts.py`, `check_confirmatory.py`, `freeze_manifest.py --verify`).
+
+**Инфраструктурная правка Docker и диагностики (вне заморозки).** После отдельного запуска в
+Docker выяснилось, что `requirements-docker.txt` не включал `scikit-image`, хотя он требуется
+`reproduce.py` (проверка зависимостей) и стадии M2 (`skimage.feature.hog`); также добавили
+`skimage` в build-time проверку импортов `Dockerfile`. Кроме того, `reproduce.py` теперь
+распознаёт сетевые сбои (ConnectionRefused/DNS/прокси/SSL/таймаут) и печатает подсказку
+«нет сети до источника данных», различая проблему среды и баг кода; в `README.md`/`AGENTS.md`
+разведены офлайн-юнит-тесты и полный прогон, требующий egress. Эти изменения не касаются
+логики измерений и не трогают замороженные файлы (`freeze_manifest.py --verify` → OK). Внесены
+коммитом `16518e0`; прогон после правки: `starter/tests` 28/28, `work/tests` 85 (3 skip).
