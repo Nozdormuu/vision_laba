@@ -3,6 +3,7 @@
 numpy>=1.26,<3
 pillow>=10,<13
 scikit-learn>=1.4,<2
+scikit-image>=0.22,<1
 matplotlib>=3.8,<4
 opencv-python-headless>=4.10,<5
 transformers>=4.40,<5

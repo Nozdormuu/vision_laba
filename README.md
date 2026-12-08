@@ -50,6 +50,42 @@ docker run --rm \
 torch. Сборка проверялась по файлам, но не запускалась в этой среде (Docker не установлен);
 если docker недоступен, используйте локальный маршрут ниже или Colab.
 
+### Docker: тесты против полного прогона (важно)
+
+Это разные вещи, и путать их легко.
+
+- **Юнит-тесты сети не требуют.** Они проходят офлайн, без датасета и без весов:
+
+  ```bash
+  python -m pytest starter/tests work/tests -v      # или: python -m unittest discover -s starter/tests
+  ```
+
+  Внутри тестов строки вида `[clip] веса не скачались (ImportError)`,
+  `[clip] попытка 1/3… (RuntimeError)` и `[data] 100% (1 МБ)` — это **намеренный вывод
+  тестируемых сценариев отказа/успеха через `mock`**, а не падения. Итог набора — `N passed` /
+  `OK`.
+
+- **Полный прогон (`reproduce.py` / `docker run`) требует интернета.** Он скачивает датасет
+  с `www.robots.ox.ac.uk` и веса CLIP с `huggingface.co`. Если контейнер не имеет egress, вы
+  увидите `ConnectionRefusedError: [Errno 111] Connection refused` (или таймаут/DNS). Скрипт
+  распознаёт такой случай и печатает блок `[data] ПОХОЖЕ, НЕТ СЕТИ…` с вариантами решения —
+  это проблема сети/среды, а не кода.
+
+  Решения (любое одно):
+  1. Смонтировать уже скачанный датасет и кэш весов с хоста (без сети внутри контейнера):
+     ```bash
+     docker run --rm \
+         -v "$PWD/work/data:/app/work/data" \
+         -v vision-lab-models:/app/.cache \
+         -v "$PWD/out/results:/app/work/results" \
+         vision-lab
+     ```
+  2. Открыть egress к `www.robots.ox.ac.uk` и `huggingface.co` (настройки сети Docker/брандмауэра).
+  3. Задать корректный прокси хоста — **не** `127.0.0.1` (в контейнере это сам контейнер):
+     `docker run -e HTTPS_PROXY=http://<host-ip>:<port> ...`.
+  4. Проверить DNS в контейнере: `docker run --rm vision-lab python -c "import socket,sys; socket.gethostbyname('www.robots.ox.ac.uk'); print('dns ok')"`.
+  5. `docker compose` при долгих загрузках: `COMPOSE_HTTP_TIMEOUT=300 docker compose run --rm vision-lab`.
+
 ## Быстрая проверка на локальном компьютере
 
 Все команды в этом README выполняются **из корня репозитория**. Рекомендуемая отправная точка — Python 3.12. Для проверки инфраструктуры не нужны GPU, датасет Pet, PyTorch и скачивание весов.

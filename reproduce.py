@@ -139,6 +139,38 @@ def _download_once(url, dest, context):
     return True
 
 
+def _is_network_error(exc):
+    """Heuristic: is this failure caused by no network/egress (not a code bug)?"""
+    text = f"{type(exc).__name__}: {exc}".lower()
+    reasons = getattr(exc, "reason", None)
+    if reasons is not None:
+        text += " " + str(reasons).lower()
+    markers = (
+        "connection refused", "connectionrefused", "connection reset",
+        "name or service not known", "nodename nor servname", "temporary failure in name resolution",
+        "getaddrinfo", "errno 111", "errno 110", "errno -2", "errno -3",
+        "network is unreachable", "no route to host", "timed out", "timeout",
+        "certificate", "ssl", "urlopen error",
+    )
+    return any(m in text for m in markers)
+
+
+def _network_help(url):
+    print("[data] ПОХОЖЕ, НЕТ СЕТИ ДО ИСТОЧНИКА ДАННЫХ — это среда, а не баг кода.")
+    print(f"[data]   не удаётся достучаться до: {url}")
+    print("[data]   частые причины в Docker: нет egress к www.robots.ox.ac.uk /")
+    print("[data]   huggingface.co, неверный HTTP(S)_PROXY (127.0.0.1 указывает на")
+    print("[data]   сам контейнер), сломанный DNS.")
+    print("[data]   варианты:")
+    print("[data]   1) уже скачать датасет на хосте и смонтировать его:")
+    print("[data]        docker run -v \"$PWD/work/data:/app/work/data\" ... vision-lab")
+    print("[data]   2) прокинуть кэш весов: -v vision-lab-models:/app/.cache")
+    print("[data]   3) открыть egress к www.robots.ox.ac.uk и huggingface.co,")
+    print("[data]      либо задать корректный прокси хоста (не 127.0.0.1):")
+    print("[data]        docker run -e HTTPS_PROXY=http://<host-ip>:<port> ...")
+    print("[data]   4) юнит-тесты сети НЕ требуют: python -m pytest starter/tests work/tests -v")
+
+
 def _download(url, dest, attempts=5):
     print(f"[data] качаю {url}")
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -153,6 +185,8 @@ def _download(url, dest, attempts=5):
             print(f"[data] попытка {attempt}/{attempts} не удалась "
                   f"({type(exc).__name__}: {exc}); повтор через {wait} с")
             time.sleep(wait)
+    if _is_network_error(last_exc):
+        _network_help(url)
     raise RuntimeError(f"не удалось скачать {url} за {attempts} попыток") from last_exc
 
 
@@ -275,6 +309,7 @@ def run_all(data_root, mode, only):
 
 def _ensure_clip(attempts=3):
     model_id = "openai/clip-vit-base-patch32"
+    last_exc = None
     try:
         from huggingface_hub import snapshot_download
     except Exception as exc:
@@ -294,9 +329,14 @@ def _ensure_clip(attempts=3):
             wait = min(30, 2 ** (attempt - 1))
             print(f"[clip] попытка {attempt}/{attempts} не удалась "
                   f"({type(exc).__name__}); повтор через {wait} с")
+            last_exc = exc
             if attempt < attempts:
                 time.sleep(wait)
     print("[clip] веса не скачались")
+    if last_exc is not None and _is_network_error(last_exc):
+        print("[clip] ПОХОЖЕ, НЕТ СЕТИ ДО huggingface.co — это среда, а не баг кода.")
+        print("[clip]   смонтируйте кэш весов с хоста: -v vision-lab-models:/app/.cache")
+        print("[clip]   или откройте egress к huggingface.co / задайте прокси хоста.")
     return False
 
 

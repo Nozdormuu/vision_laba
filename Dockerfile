@@ -34,7 +34,7 @@ RUN pip install --index-url https://download.pytorch.org/whl/cpu \
 
 # Verify that the heavy imports actually resolve before copying the rest, so a
 # broken image fails fast at build time instead of at run time.
-RUN python -c "import numpy, PIL, sklearn, cv2, torch, torchvision, transformers, matplotlib; print('imports OK')"
+RUN python -c "import numpy, PIL, sklearn, cv2, skimage, torch, torchvision, transformers, matplotlib; print('imports OK')"
 
 # Project sources and small artifacts needed to reproduce the results.
 COPY reproduce.py ./

@@ -41,6 +41,8 @@ python -m unittest discover -s starter/tests -v
 # Property-тесты учебных функций (базовый набор: numpy, pillow, scikit-learn;
 # 3 теста с torch/cv2 авто-skip без них, полное покрытие — с torch и opencv)
 python -m unittest discover -s work/tests -v
+# Эквивалент через pytest (оба набора проходят офлайн, без сети/датacета/весов):
+python -m pytest starter/tests work/tests -v
 # 2D-стенд M7/M8
 python work/src/pipeline.py gen2d --gan-updates 100 --ddpm-updates 100
 # Демо без скачивания (синтетика — не сравнивать с Pet)
